@@ -43,7 +43,7 @@
                 <button type="button" class="user-menu-trigger checklist-menu-trigger" onclick="this.parentElement.classList.toggle('open')" title="More actions" aria-label="More actions">&#8943;</button>
                 <div class="user-menu-dropdown" onclick="this.parentElement.classList.remove('open')">
                     <button type="button" onclick="toggleHideCompleted()" class="user-menu-item" id="hideBtn">
-                        @(checklist.HideCompleted ? "Show All" : "Hide Completed")
+                        @(checklist.HideCompleted ? "Show Completed" : "Hide Completed")
                     </button>
                     <button type="button" onclick="toggleHideProgress()" class="user-menu-item" id="hideProgressBtn">
                         @(checklist.HideProgress ? "Show Progress" : "Hide Progress")
@@ -488,7 +488,7 @@
             if (!res.ok) throw new Error();
             const data = await res.json();
             hideCompleted = data.hideCompleted;
-            document.getElementById('hideBtn').textContent = hideCompleted ? 'Show All' : 'Hide Completed';
+            document.getElementById('hideBtn').textContent = hideCompleted ? 'Show Completed' : 'Hide Completed';
 
             document.querySelectorAll('.checklist-item').forEach(el => {
                 if (el.dataset.completed === 'true') {
