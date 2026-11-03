@@ -469,6 +469,29 @@ a.card-title:hover { color: var(--accent); }
     border-bottom: none;
 }
 
+.checklist-item.dragging {
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.drag-handle {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    padding: 0.2rem 0.1rem;
+    margin-left: -0.35rem;
+    color: var(--text-faint);
+    fill: currentColor;
+    cursor: grab;
+    touch-action: none;
+    border-radius: 0.25rem;
+}
+.drag-handle:hover, .drag-handle:focus-visible { color: var(--text); }
+.drag-handle:focus-visible { outline: 1px solid var(--accent); }
+.dragging .drag-handle { cursor: grabbing; color: var(--accent); }
+
 .item-completed .item-text {
     text-decoration: line-through;
     color: var(--text-faint);

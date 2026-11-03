@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v8';
+const CACHE_VERSION = 'v9';
 const STATIC_CACHE = `checklist-static-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
