@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read #This is required for actions/checkout
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
 
     steps:
       - uses: actions/checkout@v4
@@ -28,6 +30,7 @@ jobs:
           password: ${{ secrets.AZUREAPPSERVICE_CONTAINERPASSWORD_EBC0ACCE4A654F1FBD291820949B710E }}
 
       - name: Build and push container image to registry
+        id: push
         uses: docker/build-push-action@v3
         with:
           context: .
@@ -51,8 +54,10 @@ jobs:
       - name: Bump extensiblechecklist tag in images.yml
         env:
           SHA: ${{ github.sha }}
+          DIGEST: ${{ needs.build.outputs.digest }}
         run: |
-          sed -i -E "s#^(\s*image: .*/extensiblechecklist:).*#\1${SHA}#" images.yml
+          [[ "$DIGEST" == sha256:* ]] || { echo "no image digest from build job" >&2; exit 1; }
+          sed -i -E "s#^(\s*image: .*/extensiblechecklist:).*#\1${SHA}@${DIGEST}#" images.yml
           if git diff --quiet; then
             echo "images.yml already at ${SHA}"
             exit 0
